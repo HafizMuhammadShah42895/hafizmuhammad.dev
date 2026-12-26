@@ -74,7 +74,7 @@ position:relative;min-width:320px;background:var(--g1);color:var(--tx);font:400 
 .stage[data-run=call] .run[data-k=call],.stage[data-run=student] .run[data-k=student],.stage[data-run=leads] .run[data-k=leads]{display:block}
 .hint{position:absolute;left:0;top:543px;font-size:13.5px;color:var(--sd);text-shadow:0 0 6px var(--cob),0 0 12px var(--cob)}
 .tabs{position:absolute;left:0;top:574px;display:flex;gap:8px}
-.tab{display:flex;align-items:center;gap:8px;height:48px;padding:0 13px 0 10px;font-size:15px;font-weight:650;white-space:nowrap;background:var(--tab);color:#fff;transition:background-color .18s;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.tab{display:flex;align-items:center;gap:8px;height:48px;padding:0 13px 0 10px;font-size:15px;font-weight:650;white-space:nowrap;background:var(--tab);color:#fff;transition:background-color .18s,color .18s;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
 .tab:hover{background:#3C59E0}
 .tab[aria-pressed=true]{background:#F6F9FF;color:#0B1440}
 .pho{display:none}
