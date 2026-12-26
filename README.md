@@ -1,149 +1,46 @@
-<div align="center">
+# Hafiz Muhammad, portfolio website
 
-# 🌐 Portfolio Website — Hafiz Muhammad
-### AI & Backend Engineer
+**Live:** https://hafizmuhammadshah42895.github.io/hafizmuhammad.dev/
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hafiz-muhammad-779399247)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HafizMuhammadShah42895)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/923166501415)
+[![The first screen of the website](assets/share/home.jpg)](https://hafizmuhammadshah42895.github.io/hafizmuhammad.dev/)
 
-*A modern, responsive portfolio showcasing AI & Backend Engineering projects and experience.*
+One home page and ten project pages. Plain HTML, CSS and a little JavaScript.
+No framework, no outside files and no tracking, so it opens fast on a slow phone.
 
-</div>
+## Change the text
 
----
+1. Open `source/words.py`. Every word of the website is there.
+2. Change it, then run:
 
-## ✨ Features
+```bash
+pip install jinja2
+python3 source/build.py
+```
 
-| Feature | Description |
+3. Commit and push. The live website changes after about a minute.
+
+To see it on your own computer first, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## What is where
+
+| Place | What it is |
 |---|---|
-| 📱 Responsive Design | Fully optimized for desktop, tablet, and mobile |
-| 🪟 Interactive Modals | Click-to-expand project cards with detailed info |
-| 🎞️ Smooth Animations | ScrollReveal animations + typewriter effect |
-| 🪞 Glass Morphism UI | Modern glassmorphism design with hover effects |
-| 🔗 Social Integration | Direct links to LinkedIn, WhatsApp, and GitHub |
+| `index.html` and the other `.html` files | The finished pages. The build writes them, so do not edit them by hand |
+| `assets/` | Fonts, photo, tab icon, the script, and the pictures for shared links (`assets/share/`) |
+| `source/words.py` | All the text |
+| `source/page-home.html`, `page-project.html`, `parts.html`, `pictures.html` | The page templates |
+| `source/shapes.py` | The tiles, the city map and the arch, drawn with code |
+| `source/site.css`, `site.js` | The look and the small animations |
+| `source/share.py` | Draws the pictures for shared links |
+| `Hafiz Muhammad Resume AI & Backend Engineer.pdf` | The CV behind the "Download CV" button |
 
----
+The old website is saved in the `old-site` branch.
 
-## 🛠️ Tech Stack
-```text
-Frontend      → HTML5, Tailwind CSS (CDN), Vanilla JavaScript
-Icons         → Font Awesome
-Animations    → ScrollReveal.js
-Fonts         → Plus Jakarta Sans, JetBrains Mono (Google Fonts)
-```
+## Licences
 
----
+Fonts: small versions of Hubot Sans and Mona Sans by GitHub (SIL Open Font License).
+Icons: Phosphor Icons (MIT). The full texts are in `assets/licences.txt`.
 
-## 📂 Project Structure
-```
-ABC/
-├── index.html                                       # Main entry point
-├── Hafiz Muhammad Resume AI & Backend Engineer.pdf  # Resume PDF
-└── README.md                                        # Documentation
-```
+## Contact
 
----
-
-## 🎨 Sections
-
-1. **Hero / Intro** — Typewriter effect with GitHub & LinkedIn CTAs
-2. **Technical Skills** — AI/LLM · Audio/Vision · Backend · Databases
-3. **Experience** — Professional work history timeline
-4. **Projects** — Flagship systems with expandable modals:
-   - 🚚 Movers AI Logistics
-   - 🍽️ Gourmet Haven AI
-   - 📄 Multimodal Doc Chat
-   - 🎬 AI Video Assistant
-5. **Contact** — LinkedIn & WhatsApp integration
-
----
-
-## 🚀 Quick Start
-
-### 1. Clone the Repository
-```bash
-git clone <repository-url>
-cd ABC
-```
-
-### 2. Open in Browser
-```bash
-# Windows
-start index.html
-
-# macOS
-open index.html
-
-# Linux
-xdg-open index.html
-```
-
-### 3. Or Run a Local Server
-```bash
-# Python
-python -m http.server 8000
-
-# Node.js
-npx serve
-```
-
----
-
-## 🎛️ Customization
-
-<details>
-<summary><strong>Update Personal Information</strong></summary>
-
-- Edit contact links in the hero and contact sections
-- Replace the resume PDF file
-- Update project entries in the `projectData` object
-
-</details>
-
-<details>
-<summary><strong>Modify Brand Colors</strong></summary>
-```javascript
-// tailwind.config
-colors: {
-  'brand-blue':   '#2563eb',
-  'brand-indigo': '#4f46e5',
-}
-```
-
-</details>
-
-<details>
-<summary><strong>Add a New Project</strong></summary>
-```javascript
-// Append to projectData object
-'project-id': {
-  title: 'Project Title',
-  desc:  'Short project description...',
-  stack: 'Tech1, Tech2, Tech3'
-}
-```
-
-</details>
-
----
-
-## 👤 Author
-
-**Hafiz Muhammad**
-> AI & Backend Engineer · BSCS 2026
-> Specializing in Agentic Systems, RAG Pipelines & AI Workflows
-
----
-
-## 📄 License
-
-This project is open source and available for personal use.
-
----
-
-<div align="center">
-
-⭐ **Star this repo if you find it helpful!**
-
-</div>
+hafiz.muhammad.dev1@gmail.com | [LinkedIn](https://www.linkedin.com/in/hafiz-muhammad-779399247) | [WhatsApp](https://wa.me/923166501415)

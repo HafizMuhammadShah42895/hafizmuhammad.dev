@@ -1,0 +1,21 @@
+{% macro header(ic, star, nav, up, cv) %}<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="{{ up or './' }}"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="{{ star(17, 17, 17) }}" fill="#FFB81C"></path><path d="{{ star(17, 17, 10.2) }}" fill="#0B1440"></path></svg>Hafiz Muhammad</a>
+<nav class="nav" aria-label="Main">{% for t, h in nav %}<a href="{{ up }}#{{ h }}">{{ t }}</a>{% endfor %}</nav>
+<button type="button" class="ib theme" aria-label="Night colours" aria-pressed="false"><span class="mo">{{ ic('moon-stars') }}</span><span class="su">{{ ic('sun-dim') }}</span></button>
+<a class="b b2 cv" href="{{ cv }}" target="_blank">{{ ic('file-arrow-down') }}Download CV</a>
+<button type="button" class="ib menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span class="op">{{ ic('list-bold') }}</span><span class="cl">{{ ic('x-bold') }}</span></button>
+</div>
+<div class="sheet" id="sheet"><nav aria-label="Phone menu">{% for t, h in nav %}<a href="{{ up }}#{{ h }}">{{ t }}</a>{% endfor %}<a href="#contact">Contact</a></nav><a class="b b1 big" href="{{ cv }}" target="_blank">{{ ic('file-arrow-down') }}Download CV</a></div>
+</header>{% endmacro %}
+
+{% macro contact(ic, st, w, title, edge, ros, ec, cv) %}<footer class="sec dark end {{ 'ft-sun' if ec == 'e3' else 'ft-g2' }}" id="contact">
+<svg class="wall" width="2720" height="960" viewBox="0 0 2720 960" aria-hidden="true"><rect width="2720" height="960" fill="url(#wall)"></rect></svg>
+{{ edge(ec) }}
+<div class="wrap">{{ ros }}
+<h2>{{ title }}</h2>
+<div class="mail"><a class="addr" href="mailto:{{ w.EMAIL }}">{{ ic('envelope-simple') }}<span>{{ w.EMAIL }}</span></a><button type="button" class="b b1 big copy" data-copy="{{ w.EMAIL }}"><span class="cp0">{{ ic('copy-simple') }}Copy email</span><span class="cp1">{{ ic('check-circle') }}Copied</span></button><span class="vh" role="status"></span></div>
+<ul class="ways"><li><a href="{{ w.WHATSAPP[0] }}" target="_blank" rel="noopener">{{ st('chat-circle-text') }}<span><strong>WhatsApp</strong>{{ w.WHATSAPP[1] }}</span></a></li><li><a href="{{ w.LINKEDIN }}" target="_blank" rel="noopener">{{ st('identification-badge') }}<span><strong>LinkedIn</strong>Send me a message</span></a></li><li><a href="{{ w.GITHUB }}" target="_blank" rel="noopener">{{ st('git-branch') }}<span><strong>GitHub</strong>Read my code</span></a></li><li><a href="{{ cv }}" target="_blank">{{ st('file-arrow-down') }}<span><strong>My CV</strong>PDF, 2 pages</span></a></li></ul>
+<p class="fin">Hafiz Muhammad, Lahore, 2026</p>
+</div>
+</footer>{% endmacro %}
