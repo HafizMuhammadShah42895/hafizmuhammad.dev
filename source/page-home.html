@@ -42,7 +42,10 @@
 </section>
 
 <section class="sheet dark self" id="about" data-tone="dark">
-  <div class="run alone" aria-hidden="true"><div>{% for _ in range(4) %}<span>Hafiz Muhammad</span>{% endfor %}</div></div>
+  <div class="poster" data-tone="sun">
+    <img class="hafiz" src="assets/hafiz.svg" width="1300" height="1050" alt="Line drawing of Hafiz Muhammad: glasses, short beard, suit and tie" loading="lazy" decoding="async">
+    <p class="sign" aria-hidden="true">{% for word in ('Hafiz', 'Muhammad') %}<span>{% for c in word %}<i>{{ c }}</i>{% endfor %}</span>{{ ' ' if loop.first }}{% endfor %}</p>
+  </div>
   <div class="wrap about">
     <div><h2 class="big"><span class="ln">I learn</span> <span class="ln b">by building</span></h2>
     <p class="lead">{{ story2 }}</p></div>

@@ -27,7 +27,7 @@ To see it on your own computer first, run `python3 -m http.server` in this folde
 | Place | What it is |
 |---|---|
 | `index.html` and the other `.html` files | The finished pages. The build writes them, so do not edit them by hand |
-| `assets/` | Fonts, photo, tab icon, scripts, the 3D pictures (`assets/shape/`) and the pictures for shared links (`assets/share/`) |
+| `assets/` | Fonts, the line drawing of me (`hafiz.svg`), tab icon, scripts, the 3D pictures (`assets/shape/`) and the pictures for shared links (`assets/share/`) |
 | `source/words.py` | All the text, the contact links and the number of the AI chat |
 | `source/page-home.html`, `page-project.html`, `parts.html` | The page templates |
 | `source/object.js` | The 3D things |

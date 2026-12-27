@@ -35,6 +35,7 @@ h1,h2,h3{font-family:"Folio Big","Folio Fall",system-ui,sans-serif;font-weight:8
 .top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .25s,background-color .25s}
 .top.moved::before,.top.open::before{opacity:1}
 .top[data-on=light]:not(.open){color:#000;--pan:#ececf0;--tx:#000;--bg:#fff}.top[data-on=light]:not(.open)::before{background:rgba(255,255,255,.86)}
+.top[data-on=sun]:not(.open){color:#000;--pan:#ffcf73;--tx:#000;--bg:#ffb020}.top[data-on=sun]:not(.open)::before{background:rgba(255,176,32,.9)}
 .me{grid-row:1;grid-column:1;font-family:"Folio Big","Folio Fall",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.035em;line-height:30px;padding:7px 0;justify-self:start;white-space:nowrap}
 .menu{grid-row:1;grid-column:2;width:84px;min-height:44px;padding:0;border:2px solid var(--tx);border-radius:99px;background:var(--tx);color:var(--bg);font-weight:650;font-size:16px;transition:transform .16s}
 .reach{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;overflow:hidden;height:74px;padding:6px 0 10px;transition:height .28s cubic-bezier(.3,.7,.2,1),opacity .2s,padding .28s}
@@ -85,20 +86,18 @@ h1,h2,h3{font-family:"Folio Big","Folio Fall",system-ui,sans-serif;font-weight:8
 .stage{position:sticky;top:60px;height:43svh;z-index:4;background:linear-gradient(#fff 92%,rgba(255,255,255,0));margin-top:12px}
 .stage .slot{position:absolute;inset:14px 20px 26px}
 .scene{width:calc(100% - 40px);margin-inline:auto;min-height:64svh;padding:4px 0 60px}.num{color:var(--so);font-size:17px;line-height:1.3;margin-bottom:7px}
-.scene:last-child{min-height:0;padding-bottom:10px}
+.scene:last-child{min-height:0;padding-bottom:56px}
 .scene h3{font-size:clamp(46px,14.6vw,120px)}.intro{min-height:56svh}.intro h2{font-size:clamp(46px,16.4vw,130px);letter-spacing:-.045em;line-height:.96}
 .scene .lead{margin:14px 0 22px}
 .scene .acts{gap:10px}.scene .btn{flex:1 1 auto}
 
 /* ---------- about me ---------- */
-.face{position:relative;height:104vw;overflow:clip;margin-top:-20px}
-.disc{position:absolute;left:9vw;bottom:0;width:82vw;height:82vw;border-radius:50%;background:#FFB020}
-.run{position:absolute;left:0;right:0;bottom:36vw;z-index:1;overflow:clip}
-.run div{display:flex;width:max-content;font:850 33vw/1 "Folio Big","Folio Fall",sans-serif;letter-spacing:-.05em;white-space:nowrap;will-change:transform}
-.run span{padding-right:.3em}
-.run.alone{position:relative;bottom:auto}
-.pop{position:absolute;left:9vw;bottom:0;width:82vw;height:104vw;border-radius:0 0 41vw 41vw;overflow:hidden;z-index:2}
-.pop img{position:absolute;left:-1%;bottom:-3%;width:102%;max-width:none}
+.poster{--w:116vw;position:relative;height:108vw;margin-top:-76px;border-radius:36px 36px 0 0;background:#FFB020;overflow:clip}
+.hafiz,.poster canvas{position:absolute;left:50%;bottom:-1px;width:var(--w);height:auto;max-width:none;margin-left:calc(var(--w)/-2)}
+.sign{position:absolute;z-index:2;left:0;right:0;bottom:3.6vw;text-align:center;white-space:nowrap;font:820 10.4vw/1 "Folio Big","Folio Fall",sans-serif;font-stretch:92%;letter-spacing:-.035em;color:#fff;clip-path:inset(-300% -9% -.09em)}
+.sign span{display:inline-block}.sign i{display:inline-block;font-style:normal;transform-origin:50% 82%}
+.sign .cut{-webkit-mask:repeating-linear-gradient(#000 0 calc(var(--a)*.1em),transparent calc(var(--a)*.1em) .1em);mask:repeating-linear-gradient(#000 0 calc(var(--a)*.1em),transparent calc(var(--a)*.1em) .1em)}
+.poster.live .hafiz{opacity:0}#about{background:linear-gradient(#FFB020 100px,#000 0)}.poster canvas{left:0;width:100%;height:auto;margin:0}
 .about{padding-top:44px}.about .lead{margin-top:18px}
 .nums{margin-top:34px;border-top:2px solid #fff}
 .nums li{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--ln)}
@@ -182,8 +181,8 @@ dt{color:var(--so)}dd{font-weight:600;text-align:right}
  .stage{order:2;top:0;height:100svh;margin:0;background:none}.stage .slot{inset:15svh 0 11svh 20px}
  .scene,.scene:last-child{width:100%;min-height:74svh;padding:0 20px 0 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
  .scene h3{font-size:clamp(58px,6.6vw,112px)}.intro h2{font-size:clamp(64px,8.2vw,142px)}.scene.intro{min-height:78svh}.scene .lead{margin:22px 0 32px;font-size:clamp(20px,1.6vw,25px);max-width:23em}.scene .btn{flex:none}
- .face{height:52vw;max-height:940px;margin-top:-60px}
- .disc{left:calc(50% - 20vw);width:40vw;height:40vw}.pop{left:calc(50% - 20vw);width:40vw;height:52vw;border-radius:0 0 20vw 20vw}.run{bottom:14vw}.run div{font-size:20vw}
+ .poster{--h:min(54vw,88svh);--w:calc(var(--h)*1.196);height:var(--h);margin-top:-140px;border-radius:56px 56px 0 0}.sign{bottom:calc(var(--h)*.05);font-size:min(7.4vw,calc(var(--h)*.15))}
+ .poster::before,.poster::after{content:"";position:absolute;bottom:-1px;left:0;width:calc(50% - var(--w)/2 + 1px);height:calc(var(--w)*1050/1300);background:url(assets/lines.svg) 0 0/100% 100%}.poster::after{left:auto;right:0}.poster.live::before,.poster.live::after{display:none}
  .about{display:grid;grid-template-columns:1fr 1fr;gap:26px 70px;align-items:end;padding-top:90px}.about .lead{margin-top:30px;font-size:clamp(20px,1.6vw,25px)}
  .about .big{font-size:clamp(64px,7.4vw,128px)}.nums{margin:0}.nums li{padding:24px 0}.nums b{font-size:clamp(76px,7.4vw,124px)}.nums span{font-size:22px}
  .exp,.skills{padding-top:210px}
@@ -226,10 +225,6 @@ dt{color:var(--so)}dd{font-weight:600;text-align:right}
   @keyframes in-l{from{transform:translateX(-34vw)}}@keyframes in-r{from{transform:translateX(44vw)}}
   .yr{animation:year linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
   @keyframes year{from{transform:translateX(min(16vw,70px))}to{transform:translateX(max(-9vw,-40px))}}
-  .pop img{animation:up2 linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
-  @keyframes up2{from{transform:translateY(34%) scale(.9)}}
-  .disc{animation:grow2 linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
-  @keyframes grow2{from{transform:scale(.35)}}
   .nums li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   .talk .huge .ln{animation:in-l linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
   .steps b{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 36%}
@@ -242,6 +237,7 @@ dt{color:var(--so)}dd{font-weight:600;text-align:right}
   .home .hero .wrap{animation:off linear both;animation-timeline:scroll();animation-range:0 80vh}
   @keyframes off{to{transform:translateY(-12vh)}}
  }
+ @supports (animation-timeline:view()){.about .ln{animation-range:entry 0% cover 21%}}
  @media (min-width:760px){.about .ln.b{animation:none}}
  @view-transition{navigation:auto}
  ::view-transition-group(*){animation-duration:.34s}

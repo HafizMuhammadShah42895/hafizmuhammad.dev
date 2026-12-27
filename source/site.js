@@ -44,25 +44,28 @@ const words = () => {
 /* ---------- the long line of words: faster when you scroll faster ---------- */
 const belt = () => {
   if (still || !document.body.animate) return;
-  const runs = $$('.belt div, .run div').map((el) => el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 24000, iterations: Infinity }));
+  const runs = $$('.belt div').map((el) => el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 24000, iterations: Infinity }));
   if (runs.length) bag.speed = (v) => runs.forEach((run) => { run.playbackRate = clamp(1 + v * 0.09, -9, 9); });
 };
 
 /* ---------- the 3D object: it travels from place to place and changes its shape on the way ---------- */
 let art = null;
+const file = (f) => (window.FILES && window.FILES[f]) || f;
+const shot = (n) => file('assets/shape/' + n + '.webp');
 /* no graphics chip, or a very slow one: ready-made pictures of the same shapes */
 const pictures = () => {
   const old = $('canvas', box); if (old) old.style.display = 'none';
   const one = () => { const i = new Image(); i.alt = ''; i.style.cssText = 'position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;backface-visibility:hidden'; box.append(i); return i; };
-  const A = one(), B = one(); const src = (n) => { const f = 'assets/shape/' + n + '.webp'; return (window.FILES && window.FILES[f]) || f; };
-  const put = (el, n) => { if (el.dataset.n !== n) { el.dataset.n = n; el.src = src(n); } };
-  return { flat: true, warm: (n) => { new Image().src = src(n); }, draw: (s) => {
+  const A = one(), B = one();
+  const put = (el, n) => { if (el.dataset.n !== n) { el.dataset.n = n; el.style.opacity = 0; el.onload = () => { el.style.opacity = 1; }; el.src = shot(n); } };
+  return { flat: true, warm: (n) => { new Image().src = shot(n); }, draw: (s) => {
     put(A, s.a); put(B, s.b); const half = s.t < 0.5;
     A.style.visibility = half ? 'visible' : 'hidden'; B.style.visibility = half ? 'hidden' : 'visible';
     A.style.transform = `perspective(900px) rotateY(${s.t * 180}deg)`; B.style.transform = `perspective(900px) rotateY(${(s.t - 1) * 180}deg)`;
   } };
 };
 const director = () => {
+  const mine = bag;
   const spots = $$('main [data-slot]');
   if (!spots.length) { box.classList.remove('on'); return; }
   const canvas = $('canvas', box), glow = $('.glow', box), shade = $('.shade', box), cards = $$('main .card');
@@ -146,11 +149,12 @@ const director = () => {
     const seen2 = yy > -S * k && yy < vh + S * k && size > 0.005;
     box.style.visibility = size > 0.005 ? '' : 'hidden';
     if (seen2) {
-      art.draw({ a: seq[lo], b: seq[hi], t: seq[lo] === seq[hi] ? 0 : u, time: (now - t0) / 1000 + 3, light: S0.light, yaw: S0.yaw + (seq[lo] === seq[hi] ? 0 : ease(0, 1, u) * Math.PI * 2), pitch: S0.pitch + nod, mood: S0.glad > 0 ? 4 : n === 0 ? bag.mood : n === list.length - 1 ? 2 : 4, lx: clamp(S0.px * 0.9 * clamp(hand.on * 3) + (still ? 0 : Math.sin(now * 0.0006) * 0.35)), ly: clamp(S0.py * 0.8 * clamp(hand.on * 3), -1, 1),
-        px: S0.px, py: S0.py, near: S0.near, tap: S0.tap, tx: S0.tx, ty: S0.ty });
+      const now3d = { a: seq[lo], b: seq[hi], t: seq[lo] === seq[hi] ? 0 : u, time: (now - t0) / 1000 + 3, light: S0.light, yaw: S0.yaw + (seq[lo] === seq[hi] ? 0 : ease(0, 1, u) * Math.PI * 2), pitch: S0.pitch + nod, mood: S0.glad > 0 ? 4 : n === 0 ? bag.mood : n === list.length - 1 ? 2 : 4, lx: clamp(S0.px * 0.9 * clamp(hand.on * 3) + (still ? 0 : Math.sin(now * 0.0006) * 0.35)), ly: clamp(S0.py * 0.8 * clamp(hand.on * 3), -1, 1),
+        px: S0.px, py: S0.py, near: S0.near, tap: S0.tap, tx: S0.tx, ty: S0.ty };
+      art.draw(now3d);
       /* a slow phone gets fewer pixels, not fewer pictures */
       if (dt > 0.042) slow++; else slow = Math.max(0, slow - 0.5);
-      if (slow > 14) { slow = 0; if (q > 0.5) { q *= 0.72; measure(); } else if (!art.flat) { art = pictures(); measure(); } }
+      if (slow > 14) { slow = 0; if (q > 0.5) { q *= 0.72; measure(); art.draw(now3d); } else if (!art.flat && !mine.swap) { mine.swap = true; Promise.all([seq[lo], seq[hi]].map((x) => { const i = new Image(); i.src = shot(x); return i.decode().catch(() => {}); })).then(() => { if (!mine.dead) { art = pictures(); measure(); again(); } }); } }
     }
     const settled = (still || art.flat) && Math.abs(S0.m - goal) < 0.002 && S0.intro >= 1 && Math.abs(S0.light - lit) < 0.01;
     if (seen2 && !settled) again();
@@ -172,6 +176,65 @@ const director = () => {
   /* make the other shapes ready while nothing else happens */
   const rest = seq.slice(1); const later = window.requestIdleCallback || ((f) => setTimeout(f, 120));
   const one = () => { const s = rest.shift(); if (s && !(bag && bag.dead)) { art.warm(s); later(one); } }; later(one);
+};
+
+/* ---------- the poster in About me: lines draw his picture, and the letters of his name move ---------- */
+const poster = () => {
+  const el = $('.poster'); if (!el || still) return;
+  const mine = bag, pic = $('.hafiz', el), abc = $$('.sign i', el), c = document.createElement('canvas'), g = c.getContext('2d'), all = document.createElement('canvas');
+  const ROW = 6.84 / 1050, N = Math.ceil(1 / ROW), M = 40, luck = Array.from({ length: N + 1 }, (_, j) => ((j * 7919) % 101) / 101), k = abc.map(() => 0), was = abc.map(() => '');
+  const hand = { x: 0, y: 0, on: 0, wave: 0 };
+  let W = 0, H = 0, s = 1, P = 0, seen = false, loop = false, last = 0, t0 = 0, done = '';
+  /* the whole picture once, as wide as the screen: next to him the last line of dots goes on to the edge */
+  const size = () => {
+    const r = pic.getBoundingClientRect(), w = el.clientWidth; if (!r.width) return;
+    s = Math.min(devicePixelRatio || 1, w > 1100 ? 1.6 : 2.7); W = Math.round(w * s); H = Math.round(r.height * s); c.width = W; c.height = H; c.style.height = r.height + 'px';
+    const m = Math.round(M * s), x = Math.round((r.left - el.getBoundingClientRect().left) * s) + m, pw = Math.round(r.width * s), q = all.getContext('2d'); all.width = W + 2 * m; all.height = H;
+    q.drawImage(pic, x, 0, pw, H);
+    if (x > 0) { const e = x + pw - 3; q.imageSmoothingEnabled = false; q.clearRect(0, 0, x + 3, H); q.clearRect(e, 0, all.width - e, H); q.drawImage(all, x + 3, 0, 1, H, 0, 0, x + 3, H); q.drawImage(all, e - 1, 0, 1, H, e, 0, all.width - e, H); }
+    done = '';
+  };
+  const lines = (now) => {
+    const m = Math.round(M * s), wave = hand.wave > 0.01, at = (hand.y - c.getBoundingClientRect().top) / (H / s) * N, key = P.toFixed(3) + wave; if (key === done && !wave) return; done = key;
+    g.clearRect(0, 0, W, H); let from = -1;
+    const block = (y) => { if (from >= 0 && y > from) g.drawImage(all, m, from, W, y - from, 0, from, W, y - from); from = -1; };
+    for (let j = 0; j <= N; j++) {
+      const y = Math.round((j + 0.06) * ROW * H), h = Math.min(H, Math.round((j + 1.06) * ROW * H)) - y; if (h <= 0) break;
+      const p = ease(0, 1, (P - 0.05 - 0.61 * j / N - 0.07 * luck[j]) / 0.27), d = (j - at) / 12, dx = wave && Math.abs(d) < 3 ? Math.round(hand.wave * 8 * s * ease(0.48, 0.62, j / N) * Math.sin((j - at) * 0.3 - now * 0.01) * Math.exp(-d * d)) : 0; /* the face never bends */
+      if (p >= 1 && !dx) { if (from < 0) from = y; continue; }
+      block(y); if (p <= 0) continue;
+      const w = Math.round(W * p), x = j & 1 ? W - w : 0; g.drawImage(all, m + x - dx, y, w, h, x, y, w, h);
+    }
+    block(H);
+  };
+  const letters = (now) => {
+    const t = ((now - t0) / 1000) % 4.4, mid = -3 + t * 9.5, f = parseFloat(getComputedStyle(el.lastElementChild).fontSize); let sum = 0;
+    const want = abc.map((i, n) => { let e = P > 0.97 ? 0.8 * Math.exp(-(((n - mid) / 1.7) ** 2)) : 0; if (hand.on > 0.01) { const r = i.parentNode.getBoundingClientRect(), x = r.left + i.offsetLeft + i.offsetWidth / 2; e = Math.max(e, clamp(hand.on * 1.6) * Math.exp(-(((hand.x - x) / f / 0.95) ** 2)) * clamp(1.25 - Math.abs(hand.y - r.top - r.height / 2) / (el.clientHeight * 0.8))); } return e; });
+    want.forEach((e, n) => { k[n] += (e - k[n]) * 0.2; if (k[n] < 0.004) k[n] = 0; sum += k[n]; });
+    const less = Math.min(14, sum * 33 / Math.max(1, k.length - sum));
+    abc.forEach((i, n) => {
+      const a = ease(0, 1, (P - 0.52 - n * 0.02) / 0.22), e = k[n], v = Math.round((92 + 33 * e - less * (1 - e)) * 2) / 2, cut = Math.min(a, 1 - 0.5 * e * e), css = `font-stretch:${v}%;font-weight:${Math.round(820 + 80 * e)};transform:translateY(${((1 - a) * 105).toFixed(1)}%) scaleY(${(1 + 0.5 * e).toFixed(3)});--a:${cut.toFixed(3)}`;
+      if (css !== was[n]) { was[n] = css; i.style.cssText = css; i.classList.toggle('cut', cut < 0.985); }
+    });
+  };
+  const goal = () => clamp((innerHeight * 0.96 - el.getBoundingClientRect().top) / (innerHeight * 0.8));
+  const frame = (now) => {
+    loop = false; if (mine.dead || !seen) return;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000 || 0.016), g1 = goal(); last = now; if (!t0) t0 = now;
+    P += clamp((g1 - P) * (1 - Math.pow(0.88, dt * 60)), -1.3 * dt, 1.3 * dt); if (Math.abs(g1 - P) < 0.002) P = g1;
+    hand.on = Math.max(0, hand.on - dt * 0.7); hand.wave = Math.max(0, hand.wave - dt * 1.1);
+    lines(now); letters(now); if (!document.hidden) go();
+  };
+  const go = () => { if (!loop) { loop = true; requestAnimationFrame(frame); } };
+  const start = () => { if (mine.dead) return; size(); if (!W) return; if (goal() > 0) P = goal(); pic.after(c); el.classList.add('live'); lines(0); letters(0); go(); };
+  const near = new IntersectionObserver((es) => { if (es[0].isIntersecting) { near.disconnect(); pic.loading = 'eager'; pic.decode().then(start, () => {}); } }, { rootMargin: '900px' });
+  const io = new IntersectionObserver((es) => { seen = es[0].isIntersecting; last = 0; if (seen && W) go(); });
+  near.observe(el); io.observe(el); mine.ends.push(() => { near.disconnect(); io.disconnect(); });
+  const at = (e) => { const p = e.touches ? e.touches[0] : e; if (!p || !W) return; hand.x = p.clientX; hand.y = p.clientY; const r = el.getBoundingClientRect(); if (p.clientY > r.top && p.clientY < r.bottom) { hand.on = 1; hand.wave = Math.min(1, hand.wave + 0.12); } };
+  /* a tap on the picture draws it again */
+  el.addEventListener('click', () => { if (W && P > 0.9) { P = 0; go(); } });
+  ['pointermove', 'pointerdown', 'touchmove'].forEach((n) => addEventListener(n, at, { passive: true, signal: mine.stop.signal }));
+  let w0 = innerWidth; addEventListener('resize', () => { if (W && innerWidth !== w0) { w0 = innerWidth; size(); go(); } }, { signal: mine.stop.signal });
 };
 
 /* ---------- small things ---------- */
@@ -201,7 +264,7 @@ if (document.querySelector('.project h1.pname')) $('.project h1.pname').style.vi
 const mount = () => {
   if (bag) { bag.dead = true; bag.stop.abort(); bag.clocks.forEach(clearInterval); bag.ends.forEach((f) => f()); }
   bag = { tones: $$('main [data-tone]'), rooms: $$('main [data-tone], main [data-room]'), clocks: [], ends: [], stop: new AbortController(), dead: false, beat: 0, mood: 0, speed: null };
-  words(); belt(); copy(); clock(); bar(); tones();
+  words(); belt(); copy(); clock(); poster(); bar(); tones();
   const mine = bag, go = () => { if (!mine.dead) director(); };
   if (art) go(); else if (window.Thing) window.Thing.make($('canvas', box), { any: window.anyChip }, (t) => { art = t || pictures(); go(); });
   else { const s = document.createElement('script'); s.src = 'assets/object.js'; s.onload = () => window.Thing.make($('canvas', box), { any: window.anyChip }, (t) => { art = t || pictures(); if (bag) director(); }); document.head.append(s); }
