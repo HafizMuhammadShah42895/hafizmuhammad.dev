@@ -6,66 +6,60 @@ CV = 'Hafiz Muhammad Resume AI & Backend Engineer.pdf'
 WHATSAPP = ('https://wa.me/923166501415', '+92 316 6501415')
 LINKEDIN = 'https://www.linkedin.com/in/hafiz-muhammad-779399247'
 GITHUB = 'https://github.com/HafizMuhammadShah42895'
-
-HOME = dict(
-    title='Hafiz Muhammad, AI and backend engineer in Lahore',
-    about='I build AI agents that call, answer and follow up. Three of my own products are live: MapToLeads, InvitesYou and VoiceFlow Desk.',
-    contact='Want an agent like this? Write to me.')
-
-NAV = [('Products', 'products'), ('AI systems', 'systems'), ('Experience', 'experience'), ('Skills', 'skills'), ('About', 'about')]
-
-# The three sample runs on the first screen: icon, name, what it does, short name for phones
-RUNS = [
-    dict(k='call', tab='Calls a customer', short='Call', icon='phone-call',
-         a='“Do you deliver on Sundays?”', b='“Yes, from 10 to 4. Shall I tell you the price?”',
-         a2='“Do you deliver on Sundays?”', b2='“Yes, from 10 to 4. Need the price?”',
-         n=[('microphone', 'Customer speaks', 'on a normal phone call', 'Customer'), ('ear', 'Whisper', 'turns speech into text', 'Whisper'),
-            ('brain', 'LLaMA 3.1', 'picks the next step', 'LLaMA 3.1'), ('books', 'ChromaDB', 'finds it in the company FAQ', 'ChromaDB'),
-            ('speaker-high', 'Cartesia', 'says the answer', 'Cartesia'), ('note-pencil', 'Summary', 'is saved after the call', 'Summary')]),
-    dict(k='student', tab='Answers a student', short='Student', icon='graduation-cap',
-         a='“I have a BCom. Can I join the AI course?”', b='“Yes. BCom is on the list for this course.”',
-         a2='“Can I join with a BCom?”', b2='“Yes. BCom is on the course list.”',
-         n=[('chat-circle-dots', 'Student asks', 'on the website or WhatsApp', 'Student'), ('compass', 'LangGraph', 'plans the steps', 'LangGraph'),
-            ('books', 'ChromaDB', 'searches the prospectus', 'ChromaDB'), ('magnifying-glass', 'Eligibility', 'is checked against the rules', 'Eligibility'),
-            ('seal-check', 'Answer', 'with the exact rule', 'Answer'), ('note-pencil', 'Lead', 'is saved for the team', 'Lead')]),
-    dict(k='leads', tab='Finds customers', short='Customers', icon='target',
-         a='“Dentists in Lahore with no website”', b='“Match: this clinic only has a Facebook page.”',
-         a2='“Dentists with no website”', b2='“Match: it only has a Facebook page.”',
-         n=[('magnifying-glass', 'You search', 'a business and a city', 'Search'), ('map-pin-area', 'Google Maps', 'lists the businesses', 'Google Maps'),
-            ('brain', 'AI check', 'match, maybe or not a fit', 'AI check'), ('seal-check', 'A reason', 'is given for each one', 'Reason'),
-            ('envelope-simple-open', 'First message', 'by email or WhatsApp', 'Message'), ('hand-palm', 'It stops', 'when they reply', 'Stops')]),
-]
-
-JOBS = [
-    dict(icon='briefcase', when='July 2025 to now', t='Associate Software Engineer, AI and backend', w='PureLogics, Lahore',
-         l=['Production web apps in Django and FastAPI', 'AI services and LangGraph agents that run in real features', 'MySQL design, query tuning and Linux deployment']),
-    dict(icon='chalkboard-teacher', when='2026', t='Lab instructor', w='TopSkills, the PureLogics bootcamp', l=['Hands-on Python and applied AI labs']),
-    dict(icon='graduation-cap', when='2022 to 2026', t='BSc Computer Science', w='Riphah International University', l=['CGPA 3.29 out of 4.00']),
-]
 CERTS = ['Databases and SQL, IBM', 'Linux Management, Linux Foundation', 'OOP in Java, Oracle', 'Design Patterns, freeCodeCamp']
 
-# The 12 tiles that light up in the skills part: key, icon, name, page
-PROJ = [('map', 'map-pin-area', 'MapToLeads', 'maptoleads.html'), ('inv', 'envelope-simple-open', 'InvitesYou', 'invitesyou.html'),
-        ('vfd', 'waveform', 'VoiceFlow Desk', 'voiceflow.html'), ('enr', 'graduation-cap', 'EnrollAI', 'enrollai.html'),
-        ('cal', 'phone-call', 'CallerAI', 'caller-ai.html'), ('mat', 'heart', 'Premium Matrimony', 'premium-matrimony.html'),
-        ('mov', 'truck', 'Move-Ease', 'move-ease.html'), ('gou', 'fork-knife', 'Gourmet Haven', 'gourmet-haven.html'),
-        ('doc', 'file-text', 'Doc Chat', 'doc-chat.html'), ('vid', 'video-camera', 'AI Video Assistant', 'ai-video-assistant.html'),
-        ('job', 'briefcase', 'PureLogics work', '#experience'), ('lab', 'chalkboard-teacher', 'TopSkills labs', '#experience')]
+TITLE = 'Hafiz Muhammad, AI and backend engineer in Lahore'
+ABOUT = 'I build AI that talks, listens and answers. Three of my own products are live: MapToLeads, InvitesYou and VoiceFlow Desk.'
 
-SKILLS = [
-    ('robot', 'AI and agents', [('LangGraph', 'enr cal mov gou job'), ('LangChain', 'enr cal mov gou doc job'), ('RAG', 'enr cal mat mov gou doc'),
-                                ('ChromaDB', 'enr cal mat mov gou doc vid'), ('Groq', 'vfd enr cal mat mov gou'), ('Whisper', 'vfd cal mov doc vid'),
-                                ('Cartesia voices', 'cal mov gou'), ('Ollama', 'vfd doc vid')]),
-    ('code', 'Backend', [('Python', 'vfd enr cal mat mov gou doc vid job lab'), ('FastAPI', 'cal mat job'), ('Django', 'job'),
-                         ('Flask', 'vfd enr mov gou doc vid'), ('WebSockets', 'enr cal mat'), ('JWT login', 'cal mat')]),
-    ('database', 'Data', [('MySQL', 'enr cal mat mov gou doc vid job'), ('SQLAlchemy', 'enr cal mov gou doc vid'), ('Redis', 'enr')]),
-    ('plugs-connected', 'Connected services', [('WhatsApp', 'map inv enr'), ('Email and Gmail', 'map inv mat mov gou'), ('Telnyx calls', 'cal'), ('Stripe', 'mov gou')]),
-    ('cloud', 'Hosting and tools', [('Azure', 'map inv'), ('Linux servers', 'job'), ('Git', 'vfd mov gou doc vid job'), ('React', 'mat')]),
+# the big word on the first screen, and how wide its letters are, so that every word fills the line
+ROLL = [('talks.', 125), ('listens.', 92.4), ('answers.', 75), ('finds.', 125), ('books.', 97.5)]
+BELT = ['Voice agents', 'Chat agents', 'Document search', 'Web apps']
+NAV = [('Work', 'work'), ('About', 'about'), ('Experience', 'experience'), ('Skills', 'skills'), ('Contact', 'contact')]
+
+LIVE = [
+    dict(slug='maptoleads', shape='pin', n='MapToLeads', t='Finds local businesses on Google Maps and checks each one with AI. Then it writes to them by email and WhatsApp.',
+         go=('Open maptoleads.app', 'https://maptoleads.app')),
+    dict(slug='invitesyou', shape='letter', n='InvitesYou', t='Online invitations in English and Urdu. Design a card, send the link, and see who is coming.',
+         go=('Open invitesyou.me', 'https://invitesyou.me')),
+    dict(slug='voiceflow', shape='bubble', n='VoiceFlow Desk', t='Free voice typing for Windows and Linux. Hold two keys, speak, and your words appear in any app.',
+         go=('Get VoiceFlow Desk', 'https://hafizmuhammadshah42895.github.io/VoiceFlow/')),
 ]
-FIRST_SKILL = 'LangGraph'
+MORE = [
+    ('enrollai', 'EnrollAI', 'A chat agent for training institutes. It answers students from the institute’s own files.'),
+    ('caller-ai', 'CallerAI', 'A voice agent that calls customers and saves a short summary after each call.'),
+    ('premium-matrimony', 'Premium Matrimony', 'A matchmaking website. The AI suggests 5 people who fit, and says why.'),
+    ('move-ease', 'Move-Ease', 'A booking system for house moving, with an AI agent that answers the customers.'),
+    ('gourmet-haven', 'Gourmet Haven', 'A voice agent for a restaurant. It takes the order, the address and the payment.'),
+    ('doc-chat', 'Doc Chat', 'Ask a PDF a question. A talking avatar can read the answer to you.'),
+    ('ai-video-assistant', 'AI Video Assistant', 'Turns a meeting video into text, and answers questions about it.'),
+]
+# the 3D shape on the first screen of each project page
+SHAPE = {'maptoleads': 'pin', 'invitesyou': 'letter', 'voiceflow': 'bubble', 'enrollai': 'cap', 'caller-ai': 'phone', 'premium-matrimony': 'heart',
+         'move-ease': 'box', 'gourmet-haven': 'burger', 'doc-chat': 'paper', 'ai-video-assistant': 'film'}
 
-SEE = 'See how it works'
-CODE = 'Read the code'
+STORY = 'I learn by building.'
+STORY2 = 'I started programming in 2022. Now I work at PureLogics in Lahore, and I build AI services that run in real products. After work I build my own.'
+NUMS = [('3', 'live products'), ('10', 'projects'), ('2022', 'first line of code')]
+
+JOBS = [
+    dict(y='2025', t='Associate Software Engineer', w='PureLogics, Lahore', when='July 2025 to now',
+         l=['Production web apps in Django and FastAPI', 'AI services and LangGraph agents that run in real features', 'MySQL design, query tuning and Linux deployment']),
+    dict(y='2026', t='Lab instructor', w='TopSkills, the PureLogics bootcamp', when='2026', l=['Hands-on Python and applied AI labs']),
+    dict(y='2022', t='BSc Computer Science', w='Riphah International University', when='2022 to 2026', l=['CGPA 3.29 out of 4.00']),
+]
+REACH = [('whatsapp', 'WhatsApp', WHATSAPP[0], WHATSAPP[1]), ('linkedin', 'LinkedIn', LINKEDIN, 'Hafiz Muhammad'), ('github', 'GitHub', GITHUB, 'HafizMuhammadShah42895'),
+         ('email', 'Email', 'mailto:' + EMAIL, EMAIL), ('cv', 'CV', CV, 'PDF, 2 pages')]
+
+# the skill cards: 3D shape, colour, text colour, name, what it is for, the tools
+CARDS = [
+    ('robot', '#2B5CFF', '#fff', 'AI agents', 'AI that plans its steps, reads your documents and answers.', ['LangGraph', 'LangChain', 'RAG', 'ChromaDB', 'Groq', 'Ollama']),
+    ('phone', '#57F0BC', '#000', 'Voice', 'AI that listens, speaks and makes real phone calls.', ['Whisper', 'Cartesia', 'Telnyx']),
+    ('server', '#FFB020', '#000', 'Backend', 'The engine behind an app: logins, live chat and data.', ['Python', 'FastAPI', 'Django', 'Flask', 'WebSockets', 'JWT']),
+    ('store', '#A5154A', '#fff', 'Data and payments', 'Where everything is saved, and how money comes in.', ['MySQL', 'SQLAlchemy', 'Redis', 'Stripe']),
+    ('cloud', '#BFE3FF', '#000', 'Hosting and tools', 'How it goes online, stays online and reaches people.', ['Azure', 'Linux servers', 'Git', 'React', 'WhatsApp', 'Gmail']),
+]
+# the AI chat icon in the corner: the server, and the number of the chat
+CHAT = ('https://enrollai.server3.purelogics.net', '1b1c62a6-6dba-4956-a58a-84fdd233ad41')
 
 # ---------------------------------------------------------------- project pages
 PAGES = [

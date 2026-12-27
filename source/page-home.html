@@ -1,130 +1,76 @@
-{% import 'pictures.html' as pic with context %}
-<main id="main">
-<section class="hero">
-<div class="hero-in">
-<div class="say">
-<h1>I build AI agents that call, answer and follow up.</h1>
-<p class="lead">I’m Hafiz Muhammad, an AI and backend engineer in Lahore. Three of my own products are live, and you can try them today.</p>
-<div class="cta"><a class="b b1 big" href="#products">See my live products</a><a class="b b2 big" href="#contact">{{ ic('envelope-simple') }}Email me</a></div>
-</div>
-<ul class="live"><li class="q">Live now</li><li><a href="maptoleads.html" data-go-to>{{ ic('map-pin-area') }}MapToLeads</a></li><li><a href="invitesyou.html" data-go-to>{{ ic('envelope-simple-open') }}InvitesYou</a></li><li><a href="voiceflow.html" data-go-to>{{ ic('waveform') }}VoiceFlow Desk</a></li></ul>
-
-<div class="stage lap go" data-run="call">
-<svg class="wall" width="2720" height="1120" viewBox="0 0 2720 1120" aria-hidden="true"><rect width="2720" height="1120" fill="url(#wall)"></rect></svg>
-<svg class="tiles" width="560" height="560" viewBox="0 0 560 560" aria-hidden="true">{% for t in lap_tiles %}<g class="an t" style="animation-delay: {{ t.d }}s"><use href="#{{ t.k }}" x="{{ t.x }}" y="{{ t.y }}"></use></g>{% endfor %}</svg>
-{% for r in runs %}
-<div class="run" data-k="{{ r.k }}">
-<p class="an l bub" style="left: 0; top: 6px; animation-delay: .35s">{{ r.a }}</p>
-{% for n in r.lap %}<span class="an t nic" style="left: {{ n.x - 20 }}px; top: {{ n.y - 20 }}px; animation-delay: {{ n.d }}s">{{ ic(n.icon) }}</span><p class="an l lab at-{{ n.p }}" style="{{ n.box }}; animation-delay: {{ n.d2 }}s"><strong>{{ n.t }}</strong><span>{{ n.s }}</span></p>
-{% endfor %}<p class="an l bub two" style="left: 252px; top: 326px; animation-delay: 3.85s">{{ r.b }}</p>
-</div>
-{% endfor %}
-<p class="hint">Press one to watch a sample run</p>
-<div class="tabs" role="group" aria-label="Sample runs">{% for r in runs %}<button type="button" class="tab" data-go="{{ r.k }}" aria-pressed="{{ 'true' if r.k == 'call' else 'false' }}">{{ ic(r.icon) }}<span>{{ r.tab }}</span></button>{% endfor %}</div>
-</div>
-
-<div class="stage pho go" data-run="call">
-<svg class="wall" width="1392" height="928" viewBox="0 0 1392 928" aria-hidden="true"><rect width="1392" height="928" fill="url(#wallp)"></rect></svg>
-<svg class="tiles" width="348" height="174" viewBox="0 0 348 174" aria-hidden="true">{% for t in pho_tiles %}<g class="an t" style="animation-delay: {{ t.d }}s"><g transform="translate({{ t.x }} {{ t.y }}) scale(.725)"><use href="#{{ t.k }}"></use></g></g>{% endfor %}</svg>
-{% for r in runs %}
-<div class="run" data-k="{{ r.k }}">
-<p class="an l bub" style="left: -1px; top: -48px; animation-delay: .35s">{{ r.a2 }}</p>
-{% for n in r.pho %}<span class="an t nic" style="left: {{ n.x - 14.5 }}px; top: {{ n.y - 14.5 }}px; animation-delay: {{ n.d }}s">{{ ic(n.icon) }}</span><p class="an l lab" style="{{ n.box }}; animation-delay: {{ n.d2 }}s"><strong>{{ n.t }}</strong></p>
-{% endfor %}<p class="an l bub" style="right: 0; top: 204px; animation-delay: 3.85s">{{ r.b2 }}</p>
-</div>
-{% endfor %}
-<div class="tabs" role="group" aria-label="Sample runs">{% for r in runs %}<button type="button" class="tab" data-go="{{ r.k }}" aria-pressed="{{ 'true' if r.k == 'call' else 'false' }}">{{ ic(r.icon) }}<span>{{ r.short }}</span></button>{% endfor %}</div>
-</div>
-</div>
+<main id="main" class="home">
+<section class="hero" data-tone="dark">
+  <div class="first">
+  <div class="slot" data-slot="robot"></div>
+  <div class="wrap">
+    <h1 aria-label="I build AI that talks, listens, answers, finds and books"><span class="l1" aria-hidden="true">I build AI that</span><span class="roll" aria-hidden="true">{% for t, k in roll %}<b style="font-stretch:{{ k }}%"{% if loop.first %} class="on"{% endif %}>{{ t }}</b>{% endfor %}</span></h1>
+    <p class="lead">I’m Hafiz Muhammad, an AI and backend engineer in Lahore. Three of my products are live. Try them.</p>
+    <p class="acts"><a class="btn main" href="#work">See my work</a><a class="btn line" href="#contact">Contact me</a></p>
+  </div>
+  </div>
+  <div class="belt" aria-hidden="true"><div>{% for _ in range(2) %}{% for b in belt %}<span>{{ b }}</span>{% endfor %}{% endfor %}</div></div>
 </section>
 
-<section class="sec g1 ft-cob" id="products">
-<span id="projects"></span>
-{{ edge("wc")|safe }}
-<div class="wrap">
-<div class="head"><h2>Three products, live now</h2><p>I built them and I run them myself. Open one and try it.</p></div>
-<div class="stack">
-<article class="prod p1"><div class="prod-in">
-<div class="pt"><span class="big-ic">{{ st('map-pin-area') }}</span><h3 data-t>MapToLeads</h3><p>Finds local businesses on Google Maps and checks each one with AI. Then it writes to them by email and WhatsApp, and stops when they reply.</p><div class="cta"><a class="b b1" href="https://maptoleads.app" target="_blank" rel="noopener">Open maptoleads.app{{ ic('arrow-up-right-bold', 'sm') }}</a><a class="b bq" href="maptoleads.html" data-go-to>How I built it</a></div></div>
-{{ pic.map() }}
-</div></article>
-<i class="mk mk2" aria-hidden="true"></i>
-
-<article class="prod p2"><div class="prod-in">
-<div class="pt"><span class="big-ic">{{ st('envelope-simple-open', 'q') }}</span><h3 data-t>InvitesYou</h3><p>Online invitations in English and Urdu. Design a card, put it on your own link, and see who is coming.</p><div class="cta"><a class="b bk" href="https://invitesyou.me" target="_blank" rel="noopener">Open invitesyou.me{{ ic('arrow-up-right-bold', 'sm') }}</a><a class="b bq" href="invitesyou.html" data-go-to>How I built it</a></div></div>
-{{ pic.inv() }}
-</div></article>
-<i class="mk mk3" aria-hidden="true"></i>
-
-<article class="prod p3"><div class="prod-in">
-<div class="pt"><span class="big-ic">{{ st('waveform') }}</span><h3 data-t>VoiceFlow Desk</h3><p>Free, open-source dictation for Windows and Linux, with a macOS preview. Hold two keys, speak, and your words appear in any app.</p><div class="cta"><a class="b bk" href="https://hafizmuhammadshah42895.github.io/VoiceFlow/" target="_blank" rel="noopener">Get VoiceFlow Desk{{ ic('arrow-up-right-bold', 'sm') }}</a><a class="b bq" href="voiceflow.html" data-go-to>How I built it</a></div></div>
-{{ pic.vfd() }}
-</div></article>
-</div>
-</div>
+<section class="sheet light work" id="work" data-tone="light">
+  <div class="show">
+    <div class="stage"><div class="slot" data-slot="robot {% for p in live %}{{ p.shape }} {% endfor %}robot {% for m in more %}{{ shapes[m[0]] }} {% endfor %}"></div></div>
+    <div class="scenes">
+      <div class="scene intro">
+        <h2><span class="ln">Three live</span> <span class="ln b">products</span></h2>
+        <p class="lead">I built them and I run them. Open one and try it.</p>
+      </div>
+      {% for p in live %}<article class="scene">
+        <p class="num">{{ loop.index }} of 10</p>
+        <h3 class="pname" data-n="{{ p.slug }}">{{ p.n }}</h3>
+        <p class="lead">{{ p.t }}</p>
+        <p class="acts"><a class="btn main" href="{{ p.go[1] }}">{{ p.go[0] }}</a><a class="btn line" href="{{ p.slug }}.html">How I built it</a></p>
+      </article>
+      {% endfor %}
+      <div class="scene intro" id="more">
+        <h2><span class="ln">Seven more</span> <span class="ln b">projects</span></h2>
+        <p class="lead">AI agents and web apps. Open one to see how it works.</p>
+      </div>
+      {% for slug, n, t in more %}<article class="scene">
+        <p class="num">{{ loop.index + 3 }} of 10</p>
+        <h3 class="pname" data-n="{{ slug }}">{{ n }}</h3>
+        <p class="lead">{{ t }}</p>
+        <p class="acts"><a class="btn main" href="{{ slug }}.html">See {{ n }}</a>{% if codes[slug] %}<a class="btn line" href="{{ codes[slug] }}">Read the code</a>{% endif %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
-<section class="sec g2" id="systems">
-<div class="wrap">
-<div class="head"><h2>AI systems I built</h2><p>Agents that talk, search the right document, and take the next step.</p></div>
-<div class="duo">
-<article class="sys"><div class="demo d1">
-<svg class="lat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#wall)"></rect></svg>
-<div class="chat" role="img" aria-label="A student asks about a course and the agent answers from the prospectus">
-<p class="an l me" style="animation-delay: .3s">I have a BCom. Can I join the AI course?</p>
-<p class="an l ag" style="animation-delay: 1.1s">Yes. A BCom is accepted for this course.<span class="src">{{ ic('books') }}From the prospectus</span></p>
-<p class="an l me file" style="animation-delay: 2s">{{ ic('file-text') }}my-cv.pdf</p>
-<p class="an l ag" style="animation-delay: 2.8s">Your CV fits. Shall I send you the form?</p>
-</div></div>
-<div class="sys-t"><h3 data-t>EnrollAI</h3><p>A chat agent for training institutes. It answers students on the website and WhatsApp, only from the institute’s own prospectus, and checks if they can join.</p><p class="tech">LangGraph, ChromaDB, LLaMA 3.1, Flask, WhatsApp</p><a class="more" href="enrollai.html" data-go-to>See how it works{{ ic('arrow-right-bold', 'sm') }}</a></div></article>
+<section class="sheet dark self" id="about" data-tone="dark">
+  <div class="run alone" aria-hidden="true"><div>{% for _ in range(4) %}<span>Hafiz Muhammad</span>{% endfor %}</div></div>
+  <div class="wrap about">
+    <div><h2 class="big"><span class="ln">I learn</span> <span class="ln b">by building</span></h2>
+    <p class="lead">{{ story2 }}</p></div>
+    <ul class="nums">{% for a, b in nums %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ul>
+  </div>
 
-<article class="sys"><div class="demo d2">
-<svg class="lat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#lat4)"></rect></svg>
-<div class="call" role="img" aria-label="A phone call by the agent, with a summary saved after it">
-<div class="who">{{ st('phone-call') }}<p><strong>Calling Ahmed</strong><span class="tm">00:42</span></p></div>
-<div class="wave" aria-hidden="true">{% for b in wave %}<i style="height: {{ b.h }}px; animation-delay: -{{ b.d }}s"></i>{% endfor %}</div>
-<p class="an l tx s2" style="animation-delay: .5s"><strong>Ahmed</strong>Do you deliver on Sundays?</p>
-<p class="an l tx s1" style="animation-delay: 1.4s"><strong>Agent</strong>Yes, from 10 to 4. Shall I tell you the price?</p>
-<div class="an l sum" style="animation-delay: 2.4s"><p>{{ ic('note-pencil') }}Call summary</p><dl><div><dt>Result</dt><dd>Interested</dd></div><div><dt>Mood</dt><dd>Positive</dd></div><div><dt>Next step</dt><dd>Call back</dd></div></dl></div>
-</div></div>
-<div class="sys-t"><h3 data-t>CallerAI</h3><p>A voice agent that calls customers, answers from the company’s own facts, and saves a summary after each call. It speaks English, Urdu and Arabic.</p><p class="tech">Whisper, LLaMA 3.1, Cartesia, Telnyx, FastAPI</p><a class="more" href="caller-ai.html" data-go-to>See how it works{{ ic('arrow-right-bold', 'sm') }}</a></div></article>
-</div>
+  <div class="wrap exp" id="experience">
+    <h2 class="big"><span class="ln">Experience</span></h2>
+    <ol class="jobs">
+      {% for j in jobs %}<li><p class="yr" aria-hidden="true">{{ j.y }}</p><div><h3>{{ j.t }}</h3><p class="at">{{ j.w }}<br>{{ j.when }}</p>
+        <ul>{% for x in j.l %}<li>{{ x }}</li>{% endfor %}</ul></div></li>
+      {% endfor %}
+    </ol>
+  </div>
 
-<h3 class="h-more">More projects</h3>
-<ul class="rows">{% for m in more %}<li><a class="row" href="{{ m.slug }}.html" data-go-to>{{ st(m.icon, 'q' if loop.index0 % 2 else 'n') }}<span class="rn" data-t>{{ m.n }}</span><span class="rt">{{ m.row }}</span><span class="rs">{{ m.rowt }}</span>{{ ic('arrow-right-bold', 'ra') }}</a></li>{% endfor %}</ul>
-</div>
+  <div class="skills" id="skills">
+    <div class="wrap"><h2 class="big"><span class="ln">Skills</span></h2><p class="lead">What I use, and what it is good for.</p></div>
+    <div class="deck">
+      <div class="rail"><div class="stage"><div class="slot" data-slot="{% for c in cards %}{{ c[0] }} {% endfor %}"></div></div></div>
+      {% for shape, c, t, n, d, l in cards %}<article class="scene card" data-room="light" style="--c:{{ c }};--t:{{ t }}">
+        <h3>{{ n }}</h3>
+        <p>{{ d }}</p>
+        <p class="tools">{{ l | join(', ') }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="wrap certs"><h3>Certificates</h3><ul>{% for c in certs %}<li>{{ c }}</li>{% endfor %}</ul></div>
+  </div>
 </section>
-
-<section class="sec dark ft-g2" id="experience">
-{{ edge("e2")|safe }}
-<svg class="wall side" width="960" height="1200" viewBox="0 0 960 1200" aria-hidden="true"><rect width="960" height="1200" fill="url(#wall)"></rect></svg>
-<div class="wrap ex">
-<div class="ex-l"><h2>Experience</h2>
-<ol class="tl"><li class="ln" aria-hidden="true"></li>{% for j in jobs %}<li class="job"><span class="node">{{ st(j.icon) }}</span><div><p class="when">{{ j.when }}</p><h3>{{ j.t }}</h3><p class="where">{{ j.w }}</p><ul>{% for x in j.l %}<li>{{ x }}</li>{% endfor %}</ul></div></li>{% endfor %}</ol></div>
-<aside class="cert"><h3>{{ ic('certificate') }}Certificates</h3><ul>{% for c in certs %}<li>{{ c }}</li>{% endfor %}</ul></aside>
-</div>
-</section>
-
-<section class="sec g1 ft-cob" id="skills">
-{{ edge("wc")|safe }}
-<div class="wrap">
-<div class="head"><h2>Skills, with proof</h2><p>Tap a skill, and the projects that use it light up. Tap a project to open it.</p></div>
-<div class="sk">
-<div class="sk-l">{% for g in skills %}<div class="grp"><h3>{{ ic(g[0]) }}{{ g[1] }}</h3><div class="chips">{% for s in g[2] %}<button type="button" class="chip" data-p="{{ s[1] }}" aria-pressed="{{ 'true' if s[0] == first_skill else 'false' }}">{{ s[0] }}</button>{% endfor %}</div></div>{% endfor %}</div>
-<div class="sk-r"><p class="sk-h" aria-live="polite"><strong class="sk-n">{{ first_skill }}</strong><span class="sk-c">used in {{ first_list|length }} places</span></p>
-<ul class="lit">{% for p in proj %}<li class="{{ 'on' if p[0] in first_list else '' }}" data-k="{{ p[0] }}"><a href="{{ p[3] }}">{{ st(p[1]) }}<span>{{ p[2] }}</span></a></li>{% endfor %}</ul></div>
-</div>
-</div>
-</section>
-
-<section class="sec g2" id="about">
-<div class="wrap ab">
-<div class="ph"><svg class="ar" viewBox="0 0 400 500" aria-hidden="true"><path class="a0" d="{{ arch(400, 500) }}"></path><path fill="url(#lat5)" d="{{ arch(400, 500) }}"></path><path class="a1" d="{{ arch(332, 444, 34, 56) }}"></path></svg><img src="{{ photo }}" width="360" height="416" decoding="async" alt="Hafiz Muhammad in a blue suit and red tie" loading="lazy"></div>
-<div class="ab-t"><h2>About me</h2>
-<svg class="urdu" viewBox="{{ name.b[0] - 30 }} {{ name.b[1] - 30 }} {{ name.b[2] - name.b[0] + 60 }} {{ name.b[3] - name.b[1] + 60 }}" role="img" aria-label="Hafiz Muhammad, written in Urdu"><path d="{{ name.d }}"></path></svg>
-<p>I started programming in 2022, in my first year of university. I learn by building, so most of what I know comes from things I made and shipped.</p>
-<p>At work I build AI services that run in real products. After work I build my own, and three of them are live.</p>
-<ul class="facts"><li>{{ ic('globe-hemisphere-east') }}<span><strong>Lahore, Pakistan</strong>Home of this tile work</span></li><li>{{ ic('clock') }}<span><strong><span class="lhr">2:30 pm</span> in Lahore now</strong>UTC +5</span></li><li>{{ ic('translate') }}<span><strong>English and Urdu</strong>I work in both</span></li></ul></div>
-</div>
-</section>
+{{ talk }}
 </main>

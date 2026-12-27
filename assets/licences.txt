@@ -1,9 +1,7 @@
 FONTS
-The two fonts on this website are small, changed versions of Hubot Sans and Mona Sans by GitHub.
-They have new names (Tilework Head and Tilework Text), because the licence asks for that.
-The Urdu lettering was drawn with Noto Nastaliq Urdu by Google, under the same licence.
+The two fonts on this website are small, changed versions of Mona Sans by GitHub.
+They have new names (Folio Big and Folio Text), because the licence asks for that.
 
-Copyright 2021 The Hubot Sans Project Authors (https://github.com/github/hubot-sans), with Reserved Font Name "Hubot"
 Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -101,7 +99,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ===========================================================
 ICONS
-The icons are Phosphor Icons, with changed colours.
+The five contact logos are from Phosphor Icons.
 
 MIT License
 

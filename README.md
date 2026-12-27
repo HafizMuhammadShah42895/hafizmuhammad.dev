@@ -4,8 +4,9 @@
 
 [![The first screen of the website](assets/share/home.jpg)](https://hafizmuhammadshah42895.github.io/hafizmuhammad.dev/)
 
-One home page and ten project pages. Plain HTML, CSS and a little JavaScript.
-No framework, no outside files and no tracking, so it opens fast on a slow phone.
+One home page and ten project pages. Plain HTML, CSS and JavaScript, no framework.
+The 3D robot, and the things it turns into, are drawn live with WebGL in `source/object.js`, without a library.
+Devices without a graphics chip get ready pictures, so the site opens fast everywhere.
 
 ## Change the text
 
@@ -13,7 +14,7 @@ No framework, no outside files and no tracking, so it opens fast on a slow phone
 2. Change it, then run:
 
 ```bash
-pip install jinja2
+pip install jinja2 pillow
 python3 source/build.py
 ```
 
@@ -26,20 +27,24 @@ To see it on your own computer first, run `python3 -m http.server` in this folde
 | Place | What it is |
 |---|---|
 | `index.html` and the other `.html` files | The finished pages. The build writes them, so do not edit them by hand |
-| `assets/` | Fonts, photo, tab icon, the script, and the pictures for shared links (`assets/share/`) |
-| `source/words.py` | All the text |
-| `source/page-home.html`, `page-project.html`, `parts.html`, `pictures.html` | The page templates |
-| `source/shapes.py` | The tiles, the city map and the arch, drawn with code |
-| `source/site.css`, `site.js` | The look and the small animations |
-| `source/share.py` | Draws the pictures for shared links |
+| `assets/` | Fonts, photo, tab icon, scripts, the 3D pictures (`assets/shape/`) and the pictures for shared links (`assets/share/`) |
+| `source/words.py` | All the text, the contact links and the number of the AI chat |
+| `source/page-home.html`, `page-project.html`, `parts.html` | The page templates |
+| `source/object.js` | The 3D things |
+| `source/site.css`, `site.js` | The look and the movement |
+| `source/share.py` | Draws the 3D pictures, the pictures for shared links and the tab icon |
 | `Hafiz Muhammad Resume AI & Backend Engineer.pdf` | The CV behind the "Download CV" button |
 
 The old website is saved in the `old-site` branch.
 
+## The AI chat
+
+The round icon in the corner is an EnrollAI chat. Its look and its answers are changed in the EnrollAI settings, not here.
+
 ## Licences
 
-Fonts: small versions of Hubot Sans and Mona Sans by GitHub (SIL Open Font License).
-Icons: Phosphor Icons (MIT). The full texts are in `assets/licences.txt`.
+Fonts: small versions of Mona Sans by GitHub (SIL Open Font License).
+Contact logos: Phosphor Icons (MIT). The full texts are in `assets/licences.txt`.
 
 ## Contact
 

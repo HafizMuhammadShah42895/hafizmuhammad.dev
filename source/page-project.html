@@ -1,56 +1,44 @@
-{% import 'pictures.html' as pic with context %}
-<main id="main">
-<section class="hero ph-hero">
-<div class="hero-in">
-<svg class="wall" width="2720" height="1120" viewBox="0 0 2720 1120" aria-hidden="true"><rect width="2720" height="1120" fill="url(#wall)"></rect></svg>
-<div class="say">
-<a class="back" href="./#{{ 'products' if p.pic else 'systems' }}">{{ ic('arrow-left-bold', 'sm') }}All projects</a>
-<h1 class="pname{{ ' long' if p.n|length > 11 else '' }}">{{ p.n }}</h1>
-<p class="lead">{{ p.lead }}</p>
-<div class="cta">{% if p.cta and p.cta[1].startswith('http') %}<a class="b b1 big" href="{{ p.cta[1] }}" target="_blank" rel="noopener">{{ p.cta[0] }}{{ ic('arrow-up-right-bold', 'sm') }}</a>{% else %}<a class="b b1 big" href="#how">{{ p.cta[0] if p.cta else 'See how it works' }}</a>{% endif %}{% if p.code %}<a class="b b2 big" href="{{ p.code }}" target="_blank" rel="noopener">{{ ic('git-branch') }}Read the code</a>{% else %}<a class="b b2 big" href="#contact">{{ ic('envelope-simple') }}Email me</a>{% endif %}</div>
-<ul class="quick">{% for q in p.quick %}<li>{{ ic(q[0]) }}{{ q[1] }}</li>{% endfor %}</ul>
-</div>
-{% if p.pic %}<div class="solo sp p{{ {'map': 1, 'inv': 2, 'vfd': 3}[p.pic] }}">{{ pic[p.pic]() }}</div>
-{% else %}{% set d = p.demo %}<div class="demo d2 solo"><svg class="lat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#lat4)"></rect></svg>
-{% if d.t == 'chat' %}<div class="chat" role="img" aria-label="{{ d.label }}">
-{% for m in d.m %}<p class="an l {{ m[0] }}{{ ' file' if m[0] == 'me' and m|length > 2 else '' }}" style="animation-delay: {{ '%.1f'|format(0.4 + loop.index0 * 0.8) }}s">{% if m[0] == 'me' and m|length > 2 %}{{ ic(m[2]) }}{% endif %}{{ m[1] }}{% if m[0] == 'ag' and m|length > 2 %}<span class="src">{{ ic(m[2]) }}{{ m[3] }}</span>{% endif %}</p>
-{% endfor %}</div>
-{% elif d.t == 'match' %}<div class="match" role="img" aria-label="{{ d.label }}">
-<div class="pair">{{ st('user') }}<span class="hb">{{ ic('heart') }}</span>{{ st('user', 'q') }}<p><strong>{{ d.who }}</strong>{{ d.sub }}</p></div>
-<ul>{% for x in d.l %}<li class="an l" style="animation-delay: {{ '%.1f'|format(0.4 + loop.index0 * 0.5) }}s">{{ ic('check-circle') }}{{ x }}</li>{% endfor %}</ul>
-<div class="yn an l" style="animation-delay: 2s"><span class="yes">{{ d.yes }}</span><span>{{ d.no }}</span></div>
-</div>
-{% else %}<div class="call" role="img" aria-label="{{ d.label }}">
-<div class="who">{{ st(d.icon) }}<p><strong>{{ d.who }}</strong><span class="tm">{{ d.sub }}</span></p></div>
-<div class="wave" aria-hidden="true">{% for b in wave %}<i style="height: {{ b.h }}px; animation-delay: -{{ b.d }}s"></i>{% endfor %}</div>
-{% for x in d.l %}<p class="an l tx s{{ x[0] }}" style="animation-delay: {{ '%.1f'|format(0.5 + loop.index0 * 0.8) }}s"><strong>{{ x[1] }}</strong>{{ x[2] }}</p>
-{% endfor %}<div class="an l sum" style="animation-delay: {{ '%.1f'|format(0.5 + d.l|length * 0.8) }}s"><p>{{ ic(d.s[0]) }}{{ d.s[1] }}</p>{% if d.s[2] is string %}<p class="ans">{{ d.s[2] }}</p>{% else %}<dl>{% for x in d.s[2] %}<div><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></div>{% endfor %}</dl>{% endif %}</div>
-</div>
-{% endif %}</div>
-{% endif %}</div>
-</section>
+<main id="main" class="project">
+<section class="hero" data-tone="dark"><div class="first">
+  <div class="slot" data-slot="{{ shape }}"></div>
+  <div class="wrap">
+    <p class="back"><a class="btn line low" href="./#{{ 'work' if live else 'more' }}">All projects</a></p>
+    <h1 class="pname" data-n="{{ p.slug }}">{{ p.n }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <p class="acts">{% if live %}<a class="btn main" href="{{ p.cta[1] }}">{{ p.cta[0] }}</a>{% else %}<a class="btn main" href="#how">See how it works</a>{% endif %}{% if p.code %}<a class="btn line" href="{{ p.code }}">Read the code</a>{% endif %}</p>
+    <ul class="quick">{% for _, t in p.quick %}<li>{{ t }}</li>{% endfor %}</ul>
+  </div>
+</div></section>
 
-<section class="sec g1 ft-cob">
-{{ edge("wc") }}
-<div class="wrap two-col"><h2>{{ p.why }}</h2><div class="prose">{% for x in p.problem %}<p>{{ x }}</p>{% endfor %}</div></div>
+<section class="sheet light" data-tone="light">
+  {% if shot %}<div class="wrap shot"><a href="{{ p.cta[1] }}"><img src="assets/{{ p.slug }}.webp" width="{{ shot[0] }}" height="{{ shot[1] }}" alt="The first screen of the {{ p.n }} website" loading="lazy" decoding="async"></a></div>{% endif %}
+  <div class="wrap why">
+    <h2 class="mid">{{ p.why }}</h2>
+    <div>{% for x in p.problem %}<p class="lead">{{ x }}</p>{% endfor %}</div>
+  </div>
+  <div class="wrap how" id="how">
+    <h2 class="big"><span class="ln">How it works</span></h2>
+    <ol class="steps">
+      {% for _, t, d in p.flow %}<li><b aria-hidden="true">{{ loop.index }}</b><h3>{{ t }}</h3><p>{{ d }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="wrap can">
+    <h2 class="big"><span class="ln">What it can do</span></h2>
+    <ul class="feats">
+      {% for _, t, d in p.feat %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="wrap made">
+    <h2 class="mid">Built with</h2>
+    <dl>{% for _, a, b in p.built %}<div><dt>{{ a }}</dt><dd>{{ b }}</dd></div>{% endfor %}</dl>
+  </div>
+  <div class="wrap next">
+    <p>Next project</p>
+    <h2 class="huge pname" data-n="{{ nxt.slug }}">{{ nxt.n }}</h2>
+    <p class="acts"><a class="btn main" href="{{ nxt.slug }}.html">See {{ nxt.n }}</a><a class="btn line" href="./#work">All projects</a></p>
+  </div>
 </section>
-
-<section class="sec dark flow-sec ft-g1" id="how">
-<svg class="wall side" width="960" height="1200" viewBox="0 0 960 1200" aria-hidden="true"><rect width="960" height="1200" fill="url(#wall)"></rect></svg>
-{{ edge("e1") }}
-<div class="wrap"><h2>{{ p.howt }}</h2>
-<div class="flow"><ol>{% for s in p.flow %}{% set k = loop.index0 %}<li><svg class="fl" viewBox="0 0 216 72" aria-hidden="true"><g class="an t" style="animation-delay: {{ '%.2f'|format(0.2 + k * 0.5) }}s"><g transform="translate(36 36) scale(.9)"><use href="#tn"></use></g><svg x="18" y="18" width="36" height="36" viewBox="0 0 256 256" fill="#0B1440"><use href="#i-{{ s[0] }}"></use></svg></g>{% if not loop.last %}<g class="an t" style="animation-delay: {{ '%.2f'|format(0.38 + k * 0.5) }}s"><g transform="translate(108 36) scale(.9)"><use href="#tp"></use></g></g><g class="an t" style="animation-delay: {{ '%.2f'|format(0.54 + k * 0.5) }}s"><g transform="translate(180 36) scale(.9)"><use href="#tp"></use></g></g>{% endif %}</svg><span class="fst">{{ st(s[0]) }}</span><div class="an l" style="animation-delay: {{ '%.2f'|format(0.35 + k * 0.5) }}s"><h3>{{ s[1] }}</h3><p>{{ s[2] }}</p></div></li>{% endfor %}</ol></div></div>
-</section>
-
-<section class="sec g1 ft-cob">
-{{ edge("wc2") }}
-<div class="wrap"><div class="head"><h2>What it can do</h2></div>
-<ul class="feat">{% for f in p.feat %}<li>{{ st(f[0], 'q' if loop.index0 % 2 else 'n') }}<div><h3>{{ f[1] }}</h3><p>{{ f[2] }}</p></div></li>{% endfor %}</ul></div>
-</section>
-
-<section class="sec g2 built">
-<div class="wrap two-col"><h2>Built with</h2><dl class="stacklist">{% for b in p.built %}<div><dt>{{ ic(b[0]) }}{{ b[1] }}</dt><dd>{{ b[2] }}</dd></div>{% endfor %}</dl></div>
-</section>
-
-<a class="nextp" href="{{ nxt.slug }}.html" data-go-to><span class="wrap">{{ st(nxt.icon, 'q') }}<span><small>Next project</small><strong data-t>{{ nxt.n }}</strong>{{ nxt.tag }}</span>{{ ic('arrow-right-bold', 'na') }}</span></a>
+{{ talk }}
 </main>
