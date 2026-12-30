@@ -42,9 +42,11 @@ STORY2 = 'I started programming in 2022. Now I work at PureLogics in Lahore, and
 NUMS = [('3', 'live products'), ('10', 'projects'), ('2022', 'first line of code')]
 
 JOBS = [
-    dict(y='2025', t='Associate Software Engineer', w='PureLogics, Lahore', when='July 2025 to now',
-         l=['Production web apps in Django and FastAPI', 'AI services and LangGraph agents that run in real features', 'MySQL design, query tuning and Linux deployment']),
+    dict(y='2026', t='Associate Software Engineer', w='PureLogics, Lahore', when='August 2026 to now',
+         l=['AI services and LangGraph agents that run in real features', 'Production web apps in Django and FastAPI']),
     dict(y='2026', t='Lab instructor', w='TopSkills, the PureLogics bootcamp', when='2026', l=['Hands-on Python and applied AI labs']),
+    dict(y='2025', t='AI and backend engineering intern', w='PureLogics, Lahore', when='July 2025 to July 2026',
+         l=['REST APIs that the frontend teams use', 'MySQL design, query tuning and Linux deployment']),
     dict(y='2022', t='BSc Computer Science', w='Riphah International University', when='2022 to 2026', l=['CGPA 3.29 out of 4.00']),
 ]
 REACH = [('whatsapp', 'WhatsApp', WHATSAPP[0], WHATSAPP[1]), ('linkedin', 'LinkedIn', LINKEDIN, 'Hafiz Muhammad'), ('github', 'GitHub', GITHUB, 'HafizMuhammadShah42895'),
@@ -55,8 +57,8 @@ CARDS = [
     ('robot', '#2B5CFF', '#fff', 'AI agents', 'AI that plans its steps, reads your documents and answers.', ['LangGraph', 'LangChain', 'RAG', 'ChromaDB', 'Groq', 'Ollama']),
     ('phone', '#57F0BC', '#000', 'Voice', 'AI that listens, speaks and makes real phone calls.', ['Whisper', 'Cartesia', 'Telnyx']),
     ('server', '#FFB020', '#000', 'Backend', 'The engine behind an app: logins, live chat and data.', ['Python', 'FastAPI', 'Django', 'Flask', 'WebSockets', 'JWT']),
-    ('store', '#A5154A', '#fff', 'Data and payments', 'Where everything is saved, and how money comes in.', ['MySQL', 'SQLAlchemy', 'Redis', 'Stripe']),
-    ('cloud', '#BFE3FF', '#000', 'Hosting and tools', 'How it goes online, stays online and reaches people.', ['Azure', 'Linux servers', 'Git', 'React', 'WhatsApp', 'Gmail']),
+    ('store', '#A5154A', '#fff', 'Data and payments', 'Where everything is saved, and how money comes in.', ['PostgreSQL', 'MySQL', 'SQLAlchemy', 'Redis', 'Stripe']),
+    ('cloud', '#BFE3FF', '#000', 'Hosting and tools', 'How it goes online, stays online and reaches people.', ['Azure', 'Linux servers', 'Git', 'React', 'Next.js', 'n8n', 'WhatsApp', 'Gmail']),
 ]
 # the AI chat icon in the corner: the server, and the number of the chat
 CHAT = ('https://enrollai.server3.purelogics.net', '1b1c62a6-6dba-4956-a58a-84fdd233ad41')
