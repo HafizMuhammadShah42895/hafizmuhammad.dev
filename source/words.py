@@ -42,11 +42,9 @@ STORY2 = 'I started programming in 2022. Now I work at PureLogics in Lahore, and
 NUMS = [('3', 'live products'), ('10', 'projects'), ('2022', 'first line of code')]
 
 JOBS = [
-    dict(y='2026', t='Associate Software Engineer', w='PureLogics, Lahore', when='August 2026 to now',
-         l=['AI services and LangGraph agents that run in real features', 'Production web apps in Django and FastAPI']),
+    dict(y='2025', t='Associate Software Engineer', w='PureLogics, Lahore', when='July 2025 to now (1.5 years)<br>Promoted from intern in August 2026',
+         l=['AI services and LangGraph agents that run in real features', 'Production web apps in Django and FastAPI', 'MySQL design, query tuning and Linux deployment']),
     dict(y='2026', t='Lab instructor', w='TopSkills, the PureLogics bootcamp', when='2026', l=['Hands-on Python and applied AI labs']),
-    dict(y='2025', t='AI and backend engineering intern', w='PureLogics, Lahore', when='July 2025 to July 2026',
-         l=['REST APIs that the frontend teams use', 'MySQL design, query tuning and Linux deployment']),
     dict(y='2022', t='BSc Computer Science', w='Riphah International University', when='2022 to 2026', l=['CGPA 3.29 out of 4.00']),
 ]
 REACH = [('whatsapp', 'WhatsApp', WHATSAPP[0], WHATSAPP[1]), ('linkedin', 'LinkedIn', LINKEDIN, 'Hafiz Muhammad'), ('github', 'GitHub', GITHUB, 'HafizMuhammadShah42895'),
